@@ -1,0 +1,161 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tienda Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- Header principal -->
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>Tienda Demo</h1>
+    </div>
+
+    <!-- Buscador + categorías -->
+    <div class="search-area">
+      <input id="searchInput" type="search" placeholder="Buscar productos..." />
+      <select id="categorySelect">
+        <option value="todos">Todos</option>
+      </select>
+    </div>
+
+    <!-- BOTÓN DE FAVORITOS -->
+    <button id="btnFavs" class="btn outline" style="margin-right:20px;">
+       Mis favoritos ⭐
+    </button>
+
+    <!-- BOTÓN LOGIN  -->
+    <button id="btnLogin" class="btn outline" style="margin-right:20px; padding:6px 10px;">
+      <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png"
+        alt="login" style="width:28px;height:28px;">
+    </button>
+
+    <!-- Botón carrito -->
+    <div class="cart-btn-wrap">
+      <button id="openCartBtn" class="cart-btn">
+        🛒 <span id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+   <!-- Catálogo de productos -->
+  <main class="container">
+    <section class="catalog">
+      <div id="productsGrid" class="products-grid"></div>
+    </section>
+  </main>
+  
+
+  <!-- CARRITO -->
+  <div id="cartDrawer" class="cart-drawer hidden">
+    <div class="cart-header">
+      <h2>Tu carrito</h2>
+      <button id="closeCartBtn" class="close">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="totals">
+        <span>Subtotal:</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+       <div class="cart-actions"> <!-- Acciones del carrito -->
+        <button id="clearCartBtn" class="btn outline">Vaciar carrito</button>
+        <button id="checkoutBtn" class="btn primary">Pagar</button>
+      </div>
+    </div>
+  </div>
+
+<!-- Modal: Login -->
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-content login-box">
+
+      <button class="close close-login">✕</button>
+
+      <h2>Iniciar sesión</h2>
+
+      <label>Ingresa el número de celular o correo electrónico</label>
+      <input type="email" id="loginEmail">
+
+      <label>Contraseña</label>
+      <div class="password-field">
+        <input type="password" id="loginPassword">
+        <span id="loginEye" class="eye-btn">👁️</span>
+      </div>
+
+      <a class="link-btn" id="goForgot">¿Olvidaste tu contraseña?</a>
+
+      <button class="btn primary full" id="loginBtn">Iniciar sesión</button>
+
+      <p class="small-text">
+        ¿No tienes cuenta?
+        <a class="link-btn" id="goRegister">Crear cuenta</a>
+      </p>
+    </div>
+  </div>
+
+  <!--       MODAL REGISTRO       -->
+  <div id="registerModal" class="modal hidden">
+    <div class="modal-content login-box">
+
+      <button class="close close-login">✕</button>
+
+      <h2>Crear cuenta</h2>
+
+      <label>Correo electrónico</label>
+      <input type="email" id="regEmail">
+
+      <label>Contraseña</label>
+      <div class="password-field">
+        <input type="password" id="regPassword">
+        <span id="regEye" class="eye-btn">👁️</span>
+      </div>
+
+      <button class="btn primary full" id="registerBtn">Crear cuenta</button>
+
+      <p class="small-text">
+        ¿Ya tienes una cuenta?
+        <a class="link-btn" id="goLoginFromRegister">Inicia sesión</a>
+      </p>
+
+    </div>
+  </div>
+
+  <!--   MODAL RECUPERAR CONTRASEÑA     -->
+
+  <div id="forgotModal" class="modal hidden">
+    <div class="modal-content login-box">
+
+      <button class="close close-login">✕</button>
+
+      <h2>¿Olvidaste tu contraseña?</h2>
+
+      <p class="info-text">
+        Ingresa el correo de tu cuenta donde te enviaremos las instrucciones para recuperar tu contraseña.
+      </p>
+
+      <label>Correo electrónico</label>
+      <input type="email" id="forgotEmail">
+
+      <button class="btn primary full" id="forgotBtn">Confirmar</button>
+
+      <p class="small-text">
+        <a class="link-btn" id="goLoginFromForgot">Volver al inicio de sesión</a>
+      </p>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+
+  <!-- FOOTER  -->
+  <footer class="footer-fixed">
+    Proyecto demo para clase - HTML + CSS + JS simples
+  </footer>
+
+</body>
+</html>
